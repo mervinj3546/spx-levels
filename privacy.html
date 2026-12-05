@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — SPX Levels</title>
+  <link rel="icon" type="image/png" href="spx-levels-icon-512.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><a class="brand" href="./"><img src="spx-levels-icon-512.png" alt="">SPX Levels</a></div>
+    <article class="legal">
+      <h1>Privacy Policy — SPX Levels</h1>
+      <p class="meta">Effective date: December 8, 2026. Contact: <a href="mailto:mervin.johnsingh@gmail.com">mervin.johnsingh@gmail.com</a></p>
+
+      <h2>What SPX Levels is</h2>
+      <p>SPX Levels is a read-only Muse connector that serves a daily SPX gamma-level map — call and put walls, gamma flip, vol trigger, max pain, and expected move — computed from the live SPY options chain and converted to SPX with a live ratio. The map is recomputed each trading morning, with spot refreshed every 10 minutes during market hours. Levels are SPY-derived proxies, not native SPX-chain levels. The connector exposes two read-only tools, get_spx_levels and get_spx_history. It places no trades, moves no funds, and takes no account actions.</p>
+
+      <h2>Data we collect</h2>
+      <ul>
+        <li><strong>No account or billing data:</strong> the connector requires no account and collects no account or payment data. Subscriptions are not yet available; when they launch, payment will be processed by Stripe and this policy will be updated before any account or payment data is collected.</li>
+        <li><strong>Usage data:</strong> server logs needed to operate the service and detect abuse, including request metadata handled by our hosting provider (see Third parties).</li>
+      </ul>
+      <p>We do not collect brokerage account credentials, portfolio holdings, or trade history. We do not sell personal data.</p>
+
+      <h2>How data is used</h2>
+      <p>Data is used only to provide the service, respond to support requests, and keep the service secure and reliable.</p>
+
+      <h2>Third parties</h2>
+      <ul>
+        <li><strong>Cloudflare</strong> — hosts the connector (Worker) and its data store (R2). Cloudflare sees request metadata, including IP addresses, as part of operating the service.</li>
+        <li><strong>Schwab market data</strong> — the SPY options chain that the underlying engine (Kronos) reads to compute levels. No user data is sent to the market-data provider.</li>
+        <li><strong>Stripe</strong> — payment processing, only when subscriptions launch ($4.99/month after the free trial; see <a href="terms">Terms of Service</a> for trial length). No payment data is collected today.</li>
+      </ul>
+
+      <h2>Data retention and deletion</h2>
+      <p>There are no account or subscription records today. Usage logs are retained for a limited operational period and then deleted or aggregated. To request deletion of any data held about you, email <a href="mailto:mervin.johnsingh@gmail.com">mervin.johnsingh@gmail.com</a>.</p>
+
+      <h2>Changes</h2>
+      <p>Material changes to this policy will be posted here with a new effective date.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap row">
+      <span>© 2026 SPX Levels. Informational only, not financial advice.</span>
+      <nav><a href="./">Home</a><a href="terms">Terms</a><a href="mailto:mervin.johnsingh@gmail.com">Contact</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
