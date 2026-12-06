@@ -3,93 +3,162 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SPX Levels — daily SPX gamma-level map</title>
-  <meta name="description" content="A daily SPX gamma-level map — call/put walls, vol trigger, gamma flip, max pain, expected move — computed from the live SPY options chain.">
+  <title>SPX Levels: the daily SPX gamma map in Muse</title>
+  <meta name="description" content="Call and put walls, gamma flip, vol trigger, max pain and expected move for SPX. The map is built every trading morning and you ask for it in plain English inside Muse.">
   <link rel="icon" type="image/png" href="spx-levels-icon-512.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="wrap">
-    <header class="hero">
-      <img class="icon" src="spx-levels-icon-512.png" alt="SPX Levels icon" width="112" height="112">
-      <h1>SPX Levels</h1>
-      <p class="pitch">A daily SPX gamma-level map — call/put walls, vol trigger, gamma flip, max pain, expected move — computed from the live SPY options chain.</p>
-      <p class="desc">Intraday SPX 0DTE gamma levels: call wall, put wall, gamma flip, vol trigger, max pain and expected move, computed from the SPY options chain via Schwab and converted to SPX. Recomputed each trading morning, with spot refreshed every 10 minutes during market hours.</p>
-      <span class="badge">Coming to the Muse directory</span>
-    </header>
+  <nav class="topbar">
+    <div class="wrap row">
+      <a class="brand" href="./"><img src="spx-levels-icon-512.png" alt="" width="32" height="32">SPX Levels</a>
+      <div class="navlinks">
+        <a href="#sample">Sample map</a>
+        <a href="#levels">The levels</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+    </div>
+  </nav>
 
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill"><span class="live-dot"></span>Coming to the Muse directory · Dec 8</span>
+        <h1>See today's <span class="grad">SPX gamma levels</span> before the open.</h1>
+        <p class="pitch">SPX Levels builds the call wall, put wall, gamma flip, vol trigger, max pain and expected move every trading morning. Ask Muse for them and the levels come back in the chat, with spot updated through the session.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#sample">See a sample map</a>
+          <a class="btn ghost" href="#how">How it works</a>
+        </div>
+        <p class="micro">Free morning map · Pro coming soon ($4.99/mo after a 30-day free trial)</p>
+      </div>
+
+      <div class="chat" aria-label="Example conversation in Muse">
+        <div class="chat-head"><span class="dots"><i></i><i></i><i></i></span>Muse</div>
+        <div class="msg user">What are today's SPX levels?</div>
+        <div class="msg bot">
+          <div class="bot-tag">SPX Levels</div>
+          <p><strong>Positive gamma.</strong> Spot <b>7,297</b> sits above the vol trigger and gamma flip, where dealer hedging tends to dampen moves.</p>
+          <ul class="mini-levels">
+            <li><span class="dot call"></span>Call wall <b>7,415</b><em>+118</em></li>
+            <li><span class="dot pain"></span>Max pain <b>7,365</b><em>+68</em></li>
+            <li><span class="dot trig"></span>Vol trigger <b>7,280</b><em>−17</em></li>
+            <li><span class="dot flip"></span>Gamma flip <b>7,245</b><em>−52</em></li>
+            <li><span class="dot put"></span>Put wall <b>7,200</b><em>−97</em></li>
+          </ul>
+          <p class="range">Expected range today: <b>7,270 to 7,324</b></p>
+        </div>
+        <div class="msg user">How far is the call wall now?</div>
+        <div class="msg bot typing" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="example-note">Illustrative example, not a live reading.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
     <div class="disclaimer" role="note">
       <strong>Disclaimer</strong>
       Informational only, not financial advice. Levels are model estimates from SPY options data and may be wrong or stale. Use at your own risk.
     </div>
 
-    <section id="levels">
-      <h2>What it shows</h2>
-      <p class="lede">Six levels, every trading day, each with a plain-English note on the role it tends to play. Levels and readings only. It never makes trade calls.</p>
-      <div class="grid">
-        <div class="card">
-          <h3><span class="dot" style="background:var(--call)"></span>Call wall</h3>
-          <p>The strike with the heaviest call gamma. In the model it often marks a ceiling where upside has tended to stall.</p>
+    <div class="stats">
+      <div><b>6</b><span>levels every trading day</span></div>
+      <div><b>6:35</b><span>AM PT, map ready before the open</span></div>
+      <div><b>10 min <span class="tag">Pro</span></b><span>spot refreshes all session</span></div>
+      <div><b>0</b><span>accounts or code needed for the free map</span></div>
+    </div>
+
+    <section id="sample">
+      <h2>Sample map</h2>
+      <p class="lede">Each level comes with its distance from spot and a short note on how price has tended to behave around it.</p>
+
+      <div class="map-card">
+        <div class="map-head">
+          <div>
+            <div class="map-title">SPX gamma map</div>
+            <div class="map-sub">Example · built 6:35 AM PT · spot refreshed 10:20 AM PT</div>
+          </div>
+          <span class="regime">Positive gamma</span>
         </div>
-        <div class="card">
-          <h3><span class="dot" style="background:var(--put)"></span>Put wall</h3>
-          <p>The strike with the heaviest put gamma. In the model it often marks a floor where downside has tended to slow.</p>
+
+        <div class="ladder">
+          <div class="em-band" style="top:44.6%;height:20.8%"><span>Expected move</span></div>
+          <div class="rung call" style="top:9.6%"><span class="lvl">Call wall</span><span class="px">7,415</span><span class="d">+118</span><span class="why">Heaviest call gamma. Upside has tended to stall here.</span></div>
+          <div class="rung pain" style="top:28.8%"><span class="lvl">Max pain</span><span class="px">7,365</span><span class="d">+68</span><span class="why">Price is sometimes pulled toward it into the close.</span></div>
+          <div class="rung spot" style="top:55%"><span class="lvl">Spot</span><span class="px">7,297</span><span class="d"></span><span class="why"></span></div>
+          <div class="rung trig" style="top:61.5%"><span class="lvl">Vol trigger</span><span class="px">7,280</span><span class="d">−17</span><span class="why">Below here, volatility tends to pick up.</span></div>
+          <div class="rung flip" style="top:75%"><span class="lvl">Gamma flip</span><span class="px">7,245</span><span class="d">−52</span><span class="why">Dealer gamma changes sign. Moves can speed up below it.</span></div>
+          <div class="rung put" style="top:92.3%"><span class="lvl">Put wall</span><span class="px">7,200</span><span class="d">−97</span><span class="why">Heaviest put gamma. Downside has tended to slow here.</span></div>
         </div>
-        <div class="card">
-          <h3><span class="dot" style="background:#f5a623"></span>Gamma flip</h3>
-          <p>Where estimated dealer gamma changes sign. Above it, hedging tends to dampen moves; below it, hedging tends to amplify them.</p>
-        </div>
-        <div class="card">
-          <h3><span class="dot" style="background:#c79bff"></span>Vol trigger</h3>
-          <p>The level below which the model expects volatility to pick up as positive gamma thins out.</p>
-        </div>
-        <div class="card">
-          <h3><span class="dot" style="background:var(--accent)"></span>Max pain</h3>
-          <p>The strike where the total value of expiring options is lowest, a level price is sometimes pulled toward into the close.</p>
-        </div>
-        <div class="card">
-          <h3><span class="dot" style="background:#8fa3c8"></span>Expected move</h3>
-          <p>The day's options-implied range around spot, a reference for how far the market is pricing SPX to travel.</p>
-        </div>
+        <p class="example-note">Illustrative numbers. Live levels are computed from the SPY options chain and converted to SPX.</p>
       </div>
     </section>
 
-    <section id="cadence">
+    <section id="ask">
+      <h2>Questions you can ask</h2>
+      <p class="lede">Ask Muse in plain English. It reads the current map and answers in the conversation, so you don't need a separate dashboard or charting setup.</p>
+      <div class="prompts">
+        <span>"What are today's SPX levels?"</span>
+        <span>"Are we above the gamma flip?"</span>
+        <span>"What's today's expected range?"</span>
+        <span>"How far is spot from the put wall?"</span>
+        <span>"Did the walls move at the 9:45 recompute?"</span>
+        <span>"How have the levels shifted this week?"</span>
+      </div>
+    </section>
+
+    <section id="levels">
+      <h2>What each level means</h2>
+      <p class="lede">SPX Levels reports levels and what they have tended to mean. It never makes trade calls.</p>
+      <div class="grid">
+        <div class="card"><h3><span class="dot call"></span>Call wall</h3><p>The strike with the heaviest call gamma. In the model it often marks a ceiling where upside has tended to stall.</p></div>
+        <div class="card"><h3><span class="dot put"></span>Put wall</h3><p>The strike with the heaviest put gamma. In the model it often marks a floor where downside has tended to slow.</p></div>
+        <div class="card"><h3><span class="dot flip"></span>Gamma flip</h3><p>Where estimated dealer gamma changes sign. Above it, hedging tends to dampen moves; below it, hedging tends to amplify them.</p></div>
+        <div class="card"><h3><span class="dot trig"></span>Vol trigger</h3><p>The level below which the model expects volatility to pick up as positive gamma thins out.</p></div>
+        <div class="card"><h3><span class="dot pain"></span>Max pain</h3><p>The strike where the total value of expiring options is lowest, a level price is sometimes pulled toward into the close.</p></div>
+        <div class="card"><h3><span class="dot em"></span>Expected move</h3><p>The day's options-implied range around spot, a reference for how far the market is pricing SPX to travel.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
       <h2>When it updates</h2>
-      <p class="lede">Weekdays, Pacific Time.</p>
-      <ul class="timeline">
-        <li><span class="when">6:35 AM PT</span><span class="what">Full build of the day's map from the SPY options chain.</span></li>
-        <li><span class="when">9:45 AM PT</span><span class="what">Conditional recompute. The map is rebuilt only if a wall has moved 10 or more points.</span></li>
-        <li><span class="when">6:30 AM – 1:15 PM PT</span><span class="what">Spot refreshed every 10 minutes, with distances to each level updated.</span></li>
-      </ul>
-      <p class="note">Any snapshot older than 65 minutes is flagged as stale, which is normal outside market hours.</p>
+      <p class="lede">Weekdays, Pacific Time. Any snapshot older than 65 minutes is marked stale, which is normal outside market hours.</p>
+      <ol class="day">
+        <li><span class="t">6:35 AM</span><b>Morning map</b><p>The day's levels are built from the live SPY options chain before the bell.</p></li>
+        <li><span class="t">6:30 AM to 1:15 PM</span><b>Spot every 10 minutes <span class="tag">Pro</span></b><p>Distances to every level update as SPX moves through the session.</p></li>
+        <li><span class="t">9:45 AM</span><b>Recompute check <span class="tag">Pro</span></b><p>If a wall has moved 10 or more points after the open, the map is rebuilt.</p></li>
+      </ol>
     </section>
 
     <section id="pricing">
       <h2>Pricing</h2>
-      <p class="lede">A done-for-you map that stays fresh and lives inside Muse, for less than you'd spend building and maintaining your own.</p>
+      <p class="lede">The free tier is the morning map. Pro adds intraday updates.</p>
       <div class="pricing">
         <div class="plan">
           <h3>Free</h3>
           <div class="price">$0</div>
           <ul>
-            <li>Morning map only (the 6:35 AM build)</li>
+            <li>The 6:35 AM morning map</li>
+            <li>All six levels with plain-English notes</li>
           </ul>
         </div>
         <div class="plan pro">
+          <span class="ribbon">Coming soon</span>
           <h3>Pro</h3>
-          <div class="price">$4.99 <span>/ month after a 30-day free trial</span></div>
+          <div class="price">$4.99 <span>/ month after a 30-day free trial, once subscriptions launch</span></div>
           <ul>
-            <li>The 9:45 AM conditional recompute</li>
+            <li>Everything in Free</li>
             <li>10-minute spot refreshes during market hours</li>
+            <li>The 9:45 AM conditional recompute</li>
           </ul>
+          <p class="plan-note">Subscriptions aren't open yet. This is the planned price; Pro will be available through Muse's checkout when subscriptions launch.</p>
         </div>
       </div>
     </section>
 
     <section id="who">
       <h2>Who it's for</h2>
-      <p class="lede">Retail traders who plan their day around key levels rather than headlines.</p>
+        <p class="lede">Retail traders who plan the day around price levels and would rather ask a question than run their own options pipeline. SPX Levels takes care of the options data feed, the gamma and max-pain math, the SPY to SPX conversion and the scheduled builds.</p>
     </section>
 
     <section id="contact">
