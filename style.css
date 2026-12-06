@@ -141,6 +141,17 @@ section .lede { color: var(--muted); margin: 0 0 28px; max-width: 680px; }
 .prompts { display: flex; flex-wrap: wrap; gap: 10px; }
 .prompts span { padding: 10px 16px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: #c9d4ea; font-size: .94rem; }
 
+/* Tools */
+.tools { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.tool { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.tool p { margin: 8px 0 0; color: #c9d4ea; }
+.tool ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: .94rem; }
+.tool li { margin: 4px 0; }
+.tool-note { color: var(--muted) !important; font-size: .9rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; color: #cfe6ff; background: rgba(95, 179, 255, .1); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+.tool-name { font-size: 1rem; font-weight: 700; color: var(--accent); }
+.note { color: var(--muted); font-size: .92rem; margin-top: 16px; }
+
 /* Level cards */
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; transition: border-color .15s, transform .15s; }

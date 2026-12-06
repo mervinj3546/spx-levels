@@ -15,6 +15,7 @@
       <div class="navlinks">
         <a href="#sample">Sample map</a>
         <a href="#levels">The levels</a>
+        <a href="#tools">Tools</a>
         <a href="#pricing">Pricing</a>
       </div>
     </div>
@@ -128,6 +129,33 @@
         <li><span class="t">6:30 AM to 1:15 PM</span><b>Spot every 10 minutes <span class="tag">Pro</span></b><p>Distances to every level update as SPX moves through the session.</p></li>
         <li><span class="t">9:45 AM</span><b>Recompute check <span class="tag">Pro</span></b><p>If a wall has moved 10 or more points after the open, the map is rebuilt.</p></li>
       </ol>
+    </section>
+
+    <section id="tools">
+      <h2>Tools</h2>
+      <p class="lede">SPX Levels is a read-only MCP connector with two tools. Neither takes arguments, and neither places trades, moves funds or touches an account. Both return JSON.</p>
+      <div class="tools">
+        <div class="tool">
+          <code class="tool-name">get_spx_levels</code>
+          <p>Returns the latest SPX 0DTE gamma map.</p>
+          <ul>
+            <li><code>spot</code> and the call wall, put wall, gamma flip, vol trigger, max pain and expected move, with the distance from spot to each level</li>
+            <li><code>analysis</code>: a plain-English read of the gamma regime near spot and the role each level tends to play (support, resistance, pivot, pin, magnet or acceleration)</li>
+            <li><code>generated_at</code>, the time the map was built</li>
+            <li><code>stale</code>, which is true when the data is more than 65 minutes old (normal outside market hours)</li>
+          </ul>
+        </div>
+        <div class="tool">
+          <code class="tool-name">get_spx_history</code>
+          <p>Returns the last 20 recomputed maps, oldest first.</p>
+          <ul>
+            <li>The timestamp and spot for each recompute</li>
+            <li>The call wall, put wall, gamma flip, vol trigger, max pain and expected move at that time</li>
+          </ul>
+          <p class="tool-note">Use it to see how the walls and the flip have shifted over recent sessions.</p>
+        </div>
+      </div>
+      <p class="note">Levels are computed from the SPY options chain and converted to SPX with a live ratio, so they are SPY-derived approximations of SPX levels. The tools describe levels only and never suggest trades.</p>
     </section>
 
     <section id="pricing">
